@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-06-08T11:00:15.585767Z",
+  "printing_press_version": "4.24.0",
+  "api_name": "lodgify",
+  "display_name": "Lodgify",
+  "cli_name": "lodgify-pp-cli",
+  "creator": {
+    "handle": "PiersThackray",
+    "name": "DigiGrowthAgency"
+  },
+  "owner": "piersthackray",
+  "printer": "PiersThackray",
+  "printer_name": "DigiGrowthAgency",
+  "run_id": "20260608-125753",
+  "description": "CLI for lodgify",
+  "mcp_binary": "lodgify-pp-mcp",
+  "mcp_tool_count": 73,
+  "mcp_ready": "full",
+  "api_version": "1.0.0",
+  "auth_type": "api_key",
+  "auth_env_vars": [
+    "LODGIFY_API_KEY"
+  ]
+}

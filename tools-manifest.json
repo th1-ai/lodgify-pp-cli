@@ -1,0 +1,1459 @@
+{
+  "api_name": "lodgify",
+  "base_url": "https://api.lodgify.com",
+  "description": "CLI for lodgify",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "mcp": {
+    "endpoint_tools": "hidden",
+    "orchestration": "code"
+  },
+  "auth": {
+    "type": "api_key",
+    "header": "X-ApiKey",
+    "format": "{LODGIFY_API_KEY}",
+    "env_vars": [
+      "LODGIFY_API_KEY"
+    ],
+    "env_var_specs": [
+      {
+        "name": "LODGIFY_API_KEY",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "availability_get_by_property",
+      "description": "Retrieves availability information for all room types within a specific property for a given date range. Required: propertyId. Optional: start, end. Returns array.",
+      "method": "GET",
+      "path": "/v1/availability/{propertyId}",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "location": "query",
+          "description": "Start date (YYYY-MM-DD)"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "location": "query",
+          "description": "End date (YYYY-MM-DD)"
+        }
+      ]
+    },
+    {
+      "name": "availability_get_by_room_type",
+      "description": "Retrieves availability information for a specific room type within a property for a given date range. Required: propertyId, roomTypeId. Optional: start, end.",
+      "method": "GET",
+      "path": "/v1/availability/{propertyId}/{roomTypeId}",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        },
+        {
+          "name": "roomTypeId",
+          "type": "string",
+          "location": "path",
+          "description": "The room type identifier",
+          "required": true
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "location": "query",
+          "description": "Start date (YYYY-MM-DD)"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "location": "query",
+          "description": "End date (YYYY-MM-DD)"
+        }
+      ]
+    },
+    {
+      "name": "availability_list",
+      "description": "Retrieves availability information for all properties and room types associated with the authenticated user for a given date range. Optional: start, end. Returns array.",
+      "method": "GET",
+      "path": "/v1/availability",
+      "params": [
+        {
+          "name": "start",
+          "type": "string",
+          "location": "query",
+          "description": "Start date (YYYY-MM-DD)"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "location": "query",
+          "description": "End date (YYYY-MM-DD)"
+        }
+      ]
+    },
+    {
+      "name": "availability_set",
+      "description": "Updates the number of available units for a specific room type. Required: propertyId, roomTypeId. Optional: start, end, available.",
+      "method": "POST",
+      "path": "/v1/availability/{propertyId}/{roomTypeId}/set",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        },
+        {
+          "name": "roomTypeId",
+          "type": "string",
+          "location": "path",
+          "description": "The room type identifier",
+          "required": true
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "location": "body",
+          "description": "Start date"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "location": "body",
+          "description": "End date"
+        },
+        {
+          "name": "available",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of available units"
+        }
+      ]
+    },
+    {
+      "name": "calendar_get_by_property",
+      "description": "Retrieves availability calendar data for a specific property for a given date range. Required: propertyId. Optional: start, end. Returns array.",
+      "method": "GET",
+      "path": "/v2/calendar/{propertyId}",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        }
+      ]
+    },
+    {
+      "name": "calendar_get_by_room_type",
+      "description": "Retrieves availability calendar data for a specific room type within a property for a given date range. Required: propertyId, roomTypeId. Optional: start, end. Returns array.",
+      "method": "GET",
+      "path": "/v2/calendar/{propertyId}/{roomTypeId}",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        },
+        {
+          "name": "roomTypeId",
+          "type": "string",
+          "location": "path",
+          "description": "The room type identifier",
+          "required": true
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        }
+      ]
+    },
+    {
+      "name": "calendar_get_by_user",
+      "description": "Retrieves availability calendar data for all properties associated with the authenticated user for a given date range. Optional: start, end. Returns array.",
+      "method": "GET",
+      "path": "/v2/calendar",
+      "params": [
+        {
+          "name": "start",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        }
+      ]
+    },
+    {
+      "name": "channel_get_xml",
+      "description": "Retrieve Channel Inventory Mapping. Returns the Inventory Synchronization Feed used by OTAs and Channel Managers.",
+      "method": "GET",
+      "path": "/v1/channel/xml",
+      "params": []
+    },
+    {
+      "name": "countries_get",
+      "description": "Returns a country by given his code. Required: code.",
+      "method": "GET",
+      "path": "/v1/countries/{code}",
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "location": "path",
+          "description": "The country code",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "countries_list",
+      "description": "Returns a list of all the available countries.",
+      "method": "GET",
+      "path": "/v1/countries",
+      "params": []
+    },
+    {
+      "name": "currencies_get",
+      "description": "Returns the currency with the given code. Required: code.",
+      "method": "GET",
+      "path": "/v1/currencies/{code}",
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "location": "path",
+          "description": "The currency code",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "currencies_list",
+      "description": "Returns a list of available currencies in Lodgify.",
+      "method": "GET",
+      "path": "/v1/currencies",
+      "params": []
+    },
+    {
+      "name": "messaging_get_thread",
+      "description": "Retrieve a message thread with the specified Id. Required: threadGuid.",
+      "method": "GET",
+      "path": "/v2/messaging/{threadGuid}",
+      "params": [
+        {
+          "name": "threadGuid",
+          "type": "string",
+          "location": "path",
+          "description": "The message thread identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "properties_get",
+      "description": "Get the basic info for a given property. Required: id.",
+      "method": "GET",
+      "path": "/v1/properties/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "properties_get_room",
+      "description": "Returns details for a given room in a property. Required: id, rid.",
+      "method": "GET",
+      "path": "/v1/properties/{id}/rooms/{rid}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        },
+        {
+          "name": "rid",
+          "type": "string",
+          "location": "path",
+          "description": "The room identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "properties_get_v2",
+      "description": "Get the basic info for a given property. Required: id.",
+      "method": "GET",
+      "path": "/v2/properties/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "properties_list",
+      "description": "Returns the list of completed properties for a given user.",
+      "method": "GET",
+      "path": "/v1/properties",
+      "params": []
+    },
+    {
+      "name": "properties_list_addons",
+      "description": "Returns a list of available addons for the given property. Required: id.",
+      "method": "GET",
+      "path": "/v1/properties/{id}/rates/addons",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "properties_list_deleted",
+      "description": "Returns a paged list of all deleted properties since some date. Optional: since.",
+      "method": "GET",
+      "path": "/v2/properties/deleted",
+      "params": [
+        {
+          "name": "since",
+          "type": "string",
+          "location": "query",
+          "description": "Date to look back from"
+        }
+      ]
+    },
+    {
+      "name": "properties_list_payments",
+      "description": "Returns a list of available payments for a given property. Required: id.",
+      "method": "GET",
+      "path": "/v1/properties/{id}/payments",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "properties_list_rooms_v2",
+      "description": "Returns all the roomtypes available for a given property. Required: id.",
+      "method": "GET",
+      "path": "/v2/properties/{id}/rooms",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "properties_list_v2",
+      "description": "Returns a paged list of all properties. Optional: page, size.",
+      "method": "GET",
+      "path": "/v2/properties",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "location": "query",
+          "description": "Page size"
+        }
+      ]
+    },
+    {
+      "name": "quote_get",
+      "description": "Calculates a quote for a specific property and stay period. Required: propertyId. Optional: arrival, departure. Returns array.",
+      "method": "GET",
+      "path": "/v1/quote/{propertyId}",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "query",
+          "description": "Arrival date"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "query",
+          "description": "Departure date"
+        }
+      ]
+    },
+    {
+      "name": "quote_get_v2",
+      "description": "Gets a quote for a property. Required: propertyId. Optional: arrival, departure.",
+      "method": "GET",
+      "path": "/v2/quote/{propertyId}",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "path",
+          "description": "The property identifier",
+          "required": true
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "query",
+          "description": "Arrival date"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "query",
+          "description": "Departure date"
+        }
+      ]
+    },
+    {
+      "name": "rates_calendar",
+      "description": "Returns simplified nightly rates calendar for rental, requested by houseId and roomTypeId. Required: houseId, roomTypeId. Optional: start, end.",
+      "method": "GET",
+      "path": "/v1/rates/calendar",
+      "params": [
+        {
+          "name": "houseId",
+          "type": "integer",
+          "location": "query",
+          "description": "The property/house identifier",
+          "required": true
+        },
+        {
+          "name": "roomTypeId",
+          "type": "integer",
+          "location": "query",
+          "description": "The room type identifier",
+          "required": true
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        }
+      ]
+    },
+    {
+      "name": "rates_calendar_v2",
+      "description": "Returns nightly rates calendar for rental, requested by houseId and roomTypeId. Required: houseId, roomTypeId. Optional: start, end.",
+      "method": "GET",
+      "path": "/v2/rates/calendar",
+      "params": [
+        {
+          "name": "houseId",
+          "type": "integer",
+          "location": "query",
+          "description": "The property/house identifier",
+          "required": true
+        },
+        {
+          "name": "roomTypeId",
+          "type": "integer",
+          "location": "query",
+          "description": "The room type identifier",
+          "required": true
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        }
+      ]
+    },
+    {
+      "name": "rates_settings",
+      "description": "Returns rate settings for the houseId. Required: houseId.",
+      "method": "GET",
+      "path": "/v2/rates/settings",
+      "params": [
+        {
+          "name": "houseId",
+          "type": "integer",
+          "location": "query",
+          "description": "The property/house identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rates_update",
+      "description": "Sets the rates for given property and room type. Optional: property_id, room_type_id, rates.",
+      "method": "POST",
+      "path": "/v1/rates/savetiny",
+      "params": [
+        {
+          "name": "property_id",
+          "type": "integer",
+          "location": "body",
+          "description": "The property identifier"
+        },
+        {
+          "name": "room_type_id",
+          "type": "integer",
+          "location": "body",
+          "description": "The room type identifier"
+        },
+        {
+          "name": "rates",
+          "type": "array",
+          "location": "body",
+          "description": "Rates to be set"
+        }
+      ]
+    },
+    {
+      "name": "reservation_add_booking_messages",
+      "description": "Add one or more messages for a specific booking. Required: id. Optional: messages.",
+      "method": "POST",
+      "path": "/v1/reservation/booking/{id}/messages",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        },
+        {
+          "name": "messages",
+          "type": "array",
+          "location": "body",
+          "description": "Messages to add"
+        }
+      ]
+    },
+    {
+      "name": "reservation_add_enquiry_messages",
+      "description": "Add one or more messages for a specific enquiry. Required: id. Optional: messages.",
+      "method": "POST",
+      "path": "/v1/reservation/enquiry/{id}/messages",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The enquiry identifier",
+          "required": true
+        },
+        {
+          "name": "messages",
+          "type": "array",
+          "location": "body",
+          "description": "Messages to add"
+        }
+      ]
+    },
+    {
+      "name": "reservation_batch_delete",
+      "description": "Performs a batch deletion of bookings and enquiries. Optional: bookings, enquiries.",
+      "method": "POST",
+      "path": "/v1/reservation/delete",
+      "params": [
+        {
+          "name": "bookings",
+          "type": "array",
+          "location": "body",
+          "description": "Collection of booking IDs"
+        },
+        {
+          "name": "enquiries",
+          "type": "array",
+          "location": "body",
+          "description": "Collection of enquiry IDs"
+        }
+      ]
+    },
+    {
+      "name": "reservation_batch_not_replied",
+      "description": "Performs a batch mark as not replied for a collection of bookings and enquiries. Optional: bookings, enquiries.",
+      "method": "POST",
+      "path": "/v1/reservation/not-replied",
+      "params": [
+        {
+          "name": "bookings",
+          "type": "array",
+          "location": "body",
+          "description": "Collection of booking IDs"
+        },
+        {
+          "name": "enquiries",
+          "type": "array",
+          "location": "body",
+          "description": "Collection of enquiry IDs"
+        }
+      ]
+    },
+    {
+      "name": "reservation_batch_replied",
+      "description": "Performs a batch mark as replied for a collection of bookings and enquiries. Optional: bookings, enquiries.",
+      "method": "POST",
+      "path": "/v1/reservation/replied",
+      "params": [
+        {
+          "name": "bookings",
+          "type": "array",
+          "location": "body",
+          "description": "Collection of booking IDs"
+        },
+        {
+          "name": "enquiries",
+          "type": "array",
+          "location": "body",
+          "description": "Collection of enquiry IDs"
+        }
+      ]
+    },
+    {
+      "name": "reservation_book",
+      "description": "Changes the status of a booking to Booked. Required: id.",
+      "method": "PUT",
+      "path": "/v1/reservation/booking/{id}/book",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_checkin",
+      "description": "Sets the check-in time for a booking. Required: id. Optional: time.",
+      "method": "PUT",
+      "path": "/v1/reservation/booking/{id}/checkin",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "location": "body",
+          "description": "Check-in time"
+        }
+      ]
+    },
+    {
+      "name": "reservation_checkout",
+      "description": "Sets the check-out time for a booking. Required: id. Optional: time.",
+      "method": "PUT",
+      "path": "/v1/reservation/booking/{id}/checkout",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "location": "body",
+          "description": "Check-out time"
+        }
+      ]
+    },
+    {
+      "name": "reservation_create_booking",
+      "description": "Creates a new booking in the system. Optional: from, property_id, arrival (plus 2 more).",
+      "method": "POST",
+      "path": "/v1/reservation/booking",
+      "params": [
+        {
+          "name": "from",
+          "type": "string",
+          "location": "body",
+          "description": "Optional enquiry ID to upgrade to a booking"
+        },
+        {
+          "name": "property_id",
+          "type": "integer",
+          "location": "body",
+          "description": "The property identifier"
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "body",
+          "description": "Arrival date"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "body",
+          "description": "Departure date"
+        },
+        {
+          "name": "guest",
+          "type": "object",
+          "location": "body",
+          "description": "Guest details"
+        }
+      ]
+    },
+    {
+      "name": "reservation_create_callmeback",
+      "description": "Creates a new CallMeBack Request. Optional: property_id, scheduled_time, guest.",
+      "method": "POST",
+      "path": "/v1/reservation/callmeback",
+      "params": [
+        {
+          "name": "property_id",
+          "type": "integer",
+          "location": "body",
+          "description": "The property identifier"
+        },
+        {
+          "name": "scheduled_time",
+          "type": "string",
+          "location": "body",
+          "description": "Scheduled callback time"
+        },
+        {
+          "name": "guest",
+          "type": "object",
+          "location": "body",
+          "description": "Guest details"
+        }
+      ]
+    },
+    {
+      "name": "reservation_create_enquiry",
+      "description": "Creates a new general enquiry in the system. Optional: property_id, arrival, departure (plus 1 more).",
+      "method": "POST",
+      "path": "/v1/reservation/enquiry",
+      "params": [
+        {
+          "name": "property_id",
+          "type": "integer",
+          "location": "body",
+          "description": "The property identifier"
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "body",
+          "description": "Arrival date"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "body",
+          "description": "Departure date"
+        },
+        {
+          "name": "guest",
+          "type": "object",
+          "location": "body",
+          "description": "Guest details"
+        }
+      ]
+    },
+    {
+      "name": "reservation_create_payment_link",
+      "description": "Generates a payment link for the booking. Required: id. Optional: amount, currency.",
+      "method": "POST",
+      "path": "/v1/reservation/booking/{id}/payment-link",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "location": "body",
+          "description": "Payment amount"
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "location": "body",
+          "description": "Payment currency"
+        }
+      ]
+    },
+    {
+      "name": "reservation_create_quote",
+      "description": "Creates a new Quote for a specific booking. Required: id. Optional: room_types.",
+      "method": "POST",
+      "path": "/v1/reservation/booking/{id}/quote",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        },
+        {
+          "name": "room_types",
+          "type": "array",
+          "location": "body",
+          "description": "Room types and rates for the quote"
+        }
+      ]
+    },
+    {
+      "name": "reservation_decline_booking",
+      "description": "Declines a booking, changing its status to Declined. Required: id.",
+      "method": "PUT",
+      "path": "/v1/reservation/booking/{id}/decline",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_decline_enquiry",
+      "description": "Declines an enquiry, changing its status to Declined. Required: id.",
+      "method": "PUT",
+      "path": "/v1/reservation/enquiry/{id}/decline",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The enquiry identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_delete_booking",
+      "description": "Moves a booking to the trash. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/v1/reservation/booking/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_delete_enquiry",
+      "description": "Moves an enquiry to the trash. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/v1/reservation/enquiry/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The enquiry identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_get_booking",
+      "description": "Retrieves the full details of a specific booking. Required: id.",
+      "method": "GET",
+      "path": "/v1/reservation/booking/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_get_enquiry",
+      "description": "Retrieves the full details of a specific enquiry. Required: id.",
+      "method": "GET",
+      "path": "/v1/reservation/enquiry/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The enquiry identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_get_payment_link",
+      "description": "Retrieves the payment link URL for a booking's quote. Required: id.",
+      "method": "GET",
+      "path": "/v1/reservation/booking/{id}/payment-link",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_get_quote",
+      "description": "Retrieves the quote details associated with a booking. Required: id.",
+      "method": "GET",
+      "path": "/v1/reservation/booking/{id}/quote",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_list_inbox",
+      "description": "Retrieves a paginated list of bookings and enquiries from the inbox, with optional filtering. Optional: status, propertyId, page. Returns array.",
+      "method": "GET",
+      "path": "/v1/reservation/inbox",
+      "params": [
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by status"
+        },
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by property"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        }
+      ]
+    },
+    {
+      "name": "reservation_mark_booking_not_replied",
+      "description": "Marks a booking as not replied. Required: id.",
+      "method": "PUT",
+      "path": "/v1/reservation/booking/{id}/not-replied",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_mark_booking_replied",
+      "description": "Marks a booking as replied. Required: id.",
+      "method": "PUT",
+      "path": "/v1/reservation/booking/{id}/replied",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_mark_enquiry_not_replied",
+      "description": "Marks an enquiry as not replied. Required: id.",
+      "method": "PUT",
+      "path": "/v1/reservation/enquiry/{id}/not-replied",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The enquiry identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_mark_enquiry_replied",
+      "description": "Marks an enquiry as replied. Required: id.",
+      "method": "PUT",
+      "path": "/v1/reservation/enquiry/{id}/replied",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The enquiry identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_not_read",
+      "description": "Retrieves the total count of unread bookings and enquiries.",
+      "method": "GET",
+      "path": "/v1/reservation/not-read",
+      "params": []
+    },
+    {
+      "name": "reservation_recover_booking",
+      "description": "Restores a booking that was previously moved to the trash. Required: id.",
+      "method": "PUT",
+      "path": "/v1/reservation/booking/{id}/recover",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_recover_enquiry",
+      "description": "Restores an Enquiry that was previously moved to the trash. Required: id.",
+      "method": "PUT",
+      "path": "/v1/reservation/enquiry/{id}/recover",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The enquiry identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_reopen_booking",
+      "description": "Reopens a Booking, changing its status to Open. Required: id.",
+      "method": "PUT",
+      "path": "/v1/reservation/booking/{id}/reopen",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_reopen_enquiry",
+      "description": "Reopens an enquiry, changing its status to Open. Required: id.",
+      "method": "PUT",
+      "path": "/v1/reservation/enquiry/{id}/reopen",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The enquiry identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_request_payment",
+      "description": "Requests a payment for the specified booking. Required: id. Optional: amount, currency.",
+      "method": "PUT",
+      "path": "/v1/reservation/booking/{id}/request-payment",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "location": "body",
+          "description": "Payment amount"
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "location": "body",
+          "description": "Payment currency"
+        }
+      ]
+    },
+    {
+      "name": "reservation_tentative",
+      "description": "Changes the status of a booking to Tentative. Required: id.",
+      "method": "PUT",
+      "path": "/v1/reservation/booking/{id}/tentative",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservation_update_booking",
+      "description": "Updates an existing Booking with the provided details. Required: id. Optional: arrival, departure, guest.",
+      "method": "PUT",
+      "path": "/v1/reservation/booking/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "body",
+          "description": "Arrival date"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "body",
+          "description": "Departure date"
+        },
+        {
+          "name": "guest",
+          "type": "object",
+          "location": "body",
+          "description": "Guest details"
+        }
+      ]
+    },
+    {
+      "name": "reservations_checkin",
+      "description": "Checkin a booking at the specified time. Required: id. Optional: time.",
+      "method": "PUT",
+      "path": "/v2/reservations/bookings/{id}/checkin",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "location": "body",
+          "description": "Check-in time"
+        }
+      ]
+    },
+    {
+      "name": "reservations_checkout",
+      "description": "Checkout a booking at the specified time. Required: id. Optional: time.",
+      "method": "PUT",
+      "path": "/v2/reservations/bookings/{id}/checkout",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "location": "body",
+          "description": "Check-out time"
+        }
+      ]
+    },
+    {
+      "name": "reservations_create_payment_link",
+      "description": "Create a payment link for a booking. Required: id. Optional: amount, currency.",
+      "method": "POST",
+      "path": "/v2/reservations/bookings/{id}/payment-link",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "location": "body",
+          "description": "Payment amount"
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "location": "body",
+          "description": "Payment currency"
+        }
+      ]
+    },
+    {
+      "name": "reservations_get_booking",
+      "description": "Get a booking by id. Required: id.",
+      "method": "GET",
+      "path": "/v2/reservations/bookings/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservations_get_external_bookings",
+      "description": "Get the list of external bookings belonging to the specified Id. Required: id. Returns array.",
+      "method": "GET",
+      "path": "/v2/reservations/bookings/{id}/external",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservations_get_payment_link",
+      "description": "Retrieve the next payment link for a Booking. Required: id.",
+      "method": "GET",
+      "path": "/v2/reservations/bookings/{id}/payment-link",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservations_list_bookings",
+      "description": "Retrieve a list of bookings matching the query parameters. Optional: stayFilter, updatedSince, page (plus 1 more). Returns array.",
+      "method": "GET",
+      "path": "/v2/reservations/bookings",
+      "params": [
+        {
+          "name": "stayFilter",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by stay"
+        },
+        {
+          "name": "updatedSince",
+          "type": "string",
+          "location": "query",
+          "description": "Updated since date"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "location": "query",
+          "description": "Page size"
+        }
+      ]
+    },
+    {
+      "name": "reservations_update_key_codes",
+      "description": "Updates the access key codes of rooms belonging to a given booking. Required: id. Optional: keyCodes.",
+      "method": "PUT",
+      "path": "/v2/reservations/bookings/{id}/keyCodes",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking identifier",
+          "required": true
+        },
+        {
+          "name": "keyCodes",
+          "type": "array",
+          "location": "body",
+          "description": "Key codes for each room"
+        }
+      ]
+    },
+    {
+      "name": "webhooks_list",
+      "description": "User's webhooks. Returns array.",
+      "method": "GET",
+      "path": "/webhooks/v1/list",
+      "params": []
+    },
+    {
+      "name": "webhooks_subscribe",
+      "description": "Subscribes to a Lodgify webhook. Optional: target_url, event.",
+      "method": "POST",
+      "path": "/webhooks/v1/subscribe",
+      "params": [
+        {
+          "name": "target_url",
+          "type": "string",
+          "location": "body",
+          "description": "The URL where the webhook will be sent"
+        },
+        {
+          "name": "event",
+          "type": "string",
+          "location": "body",
+          "description": "The event to subscribe to"
+        }
+      ]
+    },
+    {
+      "name": "webhooks_unsubscribe",
+      "description": "Unsubscribes from a Lodgify webhook. Optional: id. Destructive.",
+      "method": "DELETE",
+      "path": "/webhooks/v1/unsubscribe",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "query",
+          "description": "The subscription identifier"
+        }
+      ]
+    }
+  ]
+}
